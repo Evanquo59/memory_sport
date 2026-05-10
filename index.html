@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Sport — 2 Joueurs</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ÉCRAN D'ACCUEIL -->
+  <div id="screen-start" class="screen active">
+    <div class="start-bg">
+      <div class="trophy-deco">🏆</div>
+    </div>
+    <div class="start-content">
+      <div class="logo-block">
+        <span class="logo-emoji">⚽</span>
+        <h1 class="logo-title">MEMORY<br><span class="logo-sub">SPORT</span></h1>
+      </div>
+      <p class="start-desc">Retrouvez les paires de symboles sportifs.<br>Le joueur avec le plus de paires gagne !</p>
+      <div class="player-setup">
+        <div class="player-input-group">
+          <label class="player-label p1-color">Joueur 1</label>
+          <input type="text" id="name1" class="player-input" placeholder="Entrez votre nom" maxlength="12">
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="player-input-group">
+          <label class="player-label p2-color">Joueur 2</label>
+          <input type="text" id="name2" class="player-input" placeholder="Entrez votre nom" maxlength="12">
+        </div>
+      </div>
+      <button class="btn-start" id="btn-start" onclick="startGame()">
+        <span>JOUER</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ÉCRAN DE JEU -->
+  <div id="screen-game" class="screen">
+    <header class="game-header">
+      <div class="player-score-card" id="card-p1">
+        <div class="score-name" id="display-name1">Joueur 1</div>
+        <div class="score-number" id="score1">0</div>
+        <div class="score-label">paires</div>
+        <div class="turn-indicator">⚡ À toi !</div>
+      </div>
+      <div class="header-center">
+        <div class="pairs-left-label">Paires restantes</div>
+        <div class="pairs-left" id="pairs-left">8</div>
+        <button class="btn-restart" onclick="confirmRestart()">↺ Rejouer</button>
+      </div>
+      <div class="player-score-card" id="card-p2">
+        <div class="score-name" id="display-name2">Joueur 2</div>
+        <div class="score-number" id="score2">0</div>
+        <div class="score-label">paires</div>
+        <div class="turn-indicator">⚡ À toi !</div>
+      </div>
+    </header>
+
+    <div class="board-wrapper">
+      <div class="board" id="board"></div>
+    </div>
+
+    <!-- Message temporaire (Bonne paire / Raté) -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <!-- ÉCRAN FIN DE PARTIE -->
+  <div id="screen-end" class="screen">
+    <div class="end-content">
+      <div class="trophy-big" id="trophy-anim">🏆</div>
+      <h2 class="end-title" id="end-title">Victoire !</h2>
+      <p class="end-winner" id="end-winner"></p>
+      <div class="end-scores">
+        <div class="end-score-block">
+          <span class="end-score-name" id="end-name1">Joueur 1</span>
+          <span class="end-score-val" id="end-score1">0</span>
+          <span class="end-score-unit">paires</span>
+        </div>
+        <div class="end-score-block">
+          <span class="end-score-name" id="end-name2">Joueur 2</span>
+          <span class="end-score-val" id="end-score2">0</span>
+          <span class="end-score-unit">paires</span>
+        </div>
+      </div>
+      <div class="end-buttons">
+        <button class="btn-start" onclick="restartGame()"><span>REJOUER</span><span class="btn-arrow">↺</span></button>
+        <button class="btn-menu" onclick="goToMenu()">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
