@@ -9,43 +9,99 @@
 </head>
 <body>
 
-  <!-- ÉCRAN D'ACCUEIL -->
-  <div id="screen-start" class="screen active">
-    <div class="start-bg">
-      <div class="trophy-deco">🏆</div>
+  <!-- ÉCRAN CONNEXION / INSCRIPTION -->
+  <div id="screen-auth" class="screen active">
+    <div class="auth-bg">
     </div>
-    <div class="start-content">
+    <div class="auth-content">
       <div class="logo-block">
         <span class="logo-emoji">⚽</span>
         <h1 class="logo-title">MEMORY<br><span class="logo-sub">SPORT</span></h1>
       </div>
+
+      <!-- Onglets Connexion / Inscription -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Connexion</button>
+        <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Inscription</button>
+      </div>
+
+      <!-- Formulaire connexion -->
+      <div class="auth-form" id="form-login">
+        <input type="email" id="login-email" class="player-input" placeholder="Email">
+        <input type="password" id="login-password" class="player-input" placeholder="Mot de passe">
+        <div class="auth-error" id="login-error"></div>
+        <button class="btn-start" onclick="loginUser()">
+          <span>SE CONNECTER</span><span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <!-- Formulaire inscription -->
+      <div class="auth-form hidden" id="form-register">
+        <input type="text" id="register-name" class="player-input" placeholder="Ton pseudo (ex: Joueur1)" maxlength="14">
+        <input type="email" id="register-email" class="player-input" placeholder="Email">
+        <input type="password" id="register-password" class="player-input" placeholder="Mot de passe (min. 6 caractères)">
+        <div class="auth-error" id="register-error"></div>
+        <button class="btn-start" onclick="registerUser()">
+          <span>CRÉER UN COMPTE</span><span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <p class="auth-hint">Tes parties seront sauvegardées automatiquement </p>
+    </div>
+  </div>
+
+  <!--  ÉCRAN D'ACCUEIL (après connexion) -->
+  <div id="screen-start" class="screen">
+    <div class="start-bg">
+    </div>
+    <div class="start-content">
+
+      <!-- Barre utilisateur connecté -->
+      <div class="user-bar">
+        <div class="user-info">
+          <span class="user-avatar">👤</span>
+          <span class="user-name" id="user-display-name">Joueur</span>
+        </div>
+        <div class="user-bar-actions">
+          <button class="btn-profile" onclick="showScreen('screen-profile')">📊 Historique</button>
+          <button class="btn-logout" onclick="logoutUser()">Déconnexion</button>
+        </div>
+      </div>
+
+      <div class="logo-block">
+        <span class="logo-emoji">⚽</span>
+        <h1 class="logo-title">MEMORY<br><span class="logo-sub">SPORT</span></h1>
+      </div>
+
       <p class="start-desc">Retrouvez les paires de symboles sportifs.<br>Le joueur avec le plus de paires gagne !</p>
+
       <div class="player-setup">
         <div class="player-input-group">
-          <label class="player-label p1-color">Joueur 1</label>
-          <input type="text" id="name1" class="player-input" placeholder="Entrez votre nom" maxlength="12">
+          <label class="player-label p1-color">Joueur 1 (toi)</label>
+          <!-- Pré-rempli automatiquement avec le pseudo du compte -->
+          <input type="text" id="name1" class="player-input" placeholder="Ton pseudo" maxlength="12" readonly>
         </div>
         <div class="vs-badge">VS</div>
         <div class="player-input-group">
           <label class="player-label p2-color">Joueur 2</label>
-          <input type="text" id="name2" class="player-input" placeholder="Entrez votre nom" maxlength="12">
+          <input type="text" id="name2" class="player-input" placeholder="Nom de l'adversaire" maxlength="12">
         </div>
       </div>
-      <button class="btn-start" id="btn-start" onclick="startGame()">
-        <span>JOUER</span>
-        <span class="btn-arrow">→</span>
+
+      <button class="btn-start" onclick="startGame()">
+        <span>JOUER</span><span class="btn-arrow">→</span>
       </button>
     </div>
   </div>
 
-  <!-- ÉCRAN DE JEU -->
+  <!--  ÉCRAN DE JEU -->
   <div id="screen-game" class="screen">
     <header class="game-header">
       <div class="player-score-card" id="card-p1">
         <div class="score-name" id="display-name1">Joueur 1</div>
         <div class="score-number" id="score1">0</div>
         <div class="score-label">paires</div>
-        <div class="turn-indicator">⚡ À toi !</div>
+        <div class="turn-indicator"> À toi !</div>
       </div>
       <div class="header-center">
         <div class="pairs-left-label">Paires restantes</div>
@@ -56,22 +112,19 @@
         <div class="score-name" id="display-name2">Joueur 2</div>
         <div class="score-number" id="score2">0</div>
         <div class="score-label">paires</div>
-        <div class="turn-indicator">⚡ À toi !</div>
+        <div class="turn-indicator"> À toi !</div>
       </div>
     </header>
-
     <div class="board-wrapper">
       <div class="board" id="board"></div>
     </div>
-
-    <!-- Message temporaire (Bonne paire / Raté) -->
     <div class="toast" id="toast"></div>
   </div>
 
-  <!-- ÉCRAN FIN DE PARTIE -->
+  <!--  ÉCRAN FIN DE PARTIE -->
   <div id="screen-end" class="screen">
     <div class="end-content">
-      <div class="trophy-big" id="trophy-anim">🏆</div>
+      <div class="trophy-big" id="trophy-anim"></div>
       <h2 class="end-title" id="end-title">Victoire !</h2>
       <p class="end-winner" id="end-winner"></p>
       <div class="end-scores">
@@ -86,13 +139,66 @@
           <span class="end-score-unit">paires</span>
         </div>
       </div>
+      <!-- Indicateur de sauvegarde Firebase -->
+      <div class="save-indicator" id="save-indicator">
+        <span id="save-text"> Sauvegarde en cours...</span>
+      </div>
       <div class="end-buttons">
         <button class="btn-start" onclick="restartGame()"><span>REJOUER</span><span class="btn-arrow">↺</span></button>
         <button class="btn-menu" onclick="goToMenu()">Menu</button>
+        <button class="btn-profile-end" onclick="showScreen('screen-profile')"> Mon historique</button>
       </div>
     </div>
   </div>
 
+  <!--  ÉCRAN PROFIL / HISTORIQUE -->
+  <div id="screen-profile" class="screen">
+    <div class="profile-content">
+
+      <div class="profile-header">
+        <button class="btn-back" onclick="goToMenu()">← Retour</button>
+        <div class="profile-title-block">
+          <span class="profile-avatar"></span>
+          <div>
+            <div class="profile-username" id="profile-username">Joueur</div>
+            <div class="profile-email" id="profile-email">email@exemple.com</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats globales -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="stat-total">0</div>
+          <div class="stat-label">Parties jouées</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number green" id="stat-wins">0</div>
+          <div class="stat-label">Victoires</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number red" id="stat-losses">0</div>
+          <div class="stat-label">Défaites</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number gold" id="stat-winrate">0%</div>
+          <div class="stat-label">Taux de victoire</div>
+        </div>
+      </div>
+
+      <!-- Liste des parties -->
+      <div class="history-section">
+        <h3 class="history-title"> Historique des parties</h3>
+        <div id="history-list" class="history-list">
+          <div class="history-loading">Chargement...</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Firebase (module) puis game.js (classique) -->
+  <script type="module" src="firebase.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
