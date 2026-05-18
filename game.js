@@ -1,7 +1,8 @@
-// ============================================================
+// ====================================================================
+//  Jeu développé par Aissani Hocine et Bottiaux Evan - L2 Informatique
 //  game.js — Logique du jeu Memory Sport (2 joueurs)
 //  Sauvegarde Firebase intégrée avec window.saveGame()
-// ============================================================
+// ====================================================================
 
 //  CONFIGURATION 
 const EMOJIS = ['⚽', '🏀', '🎾', '🏊', '🎮', '🏆', '🏈', '🎯'];
@@ -186,7 +187,7 @@ function handleMismatch(card1, card2) {
     state.currentPlayer = state.currentPlayer === 0 ? 1 : 0;
     updateTurnDisplay();
     state.locked = false;
-  }, 1000);
+  }, 900);
 }
 
 // AFFICHAGE TOUR 
